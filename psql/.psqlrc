@@ -1,0 +1,34 @@
+-- Silence output while loading this file
+\set QUIET 1
+
+-- Show NULL explicitly instead of as an empty string
+\pset null '∅'
+-- Unicode table borders
+\pset linestyle unicode
+\pset border 2
+-- Switch to expanded (vertical) output when rows are too wide for the screen
+\x auto
+
+-- Show how long each query takes
+\timing on
+
+-- Per-database history, no duplicates, larger size
+\set HISTFILE ~/.psql_history- :DBNAME
+\set HISTCONTROL ignoredups
+\set HISTSIZE 10000
+
+-- Tab-complete SQL keywords in upper case
+\set COMP_KEYWORD_CASE upper
+
+-- Inside a transaction, roll back only the failed statement, not the whole
+-- transaction (interactive sessions only; scripts still stop on error)
+\set ON_ERROR_ROLLBACK interactive
+
+-- Show full error detail, including the source location
+\set VERBOSITY verbose
+
+-- Prompt: user@host:port/db, then * when in a transaction, ! after an error
+\set PROMPT1 '%n@%M:%>/%/%R%x%# '
+\set PROMPT2 '%R%x%# '
+
+\unset QUIET
