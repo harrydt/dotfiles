@@ -1,6 +1,7 @@
 local M = {
 	{
 		"nvim-neorg/neorg",
+		enabled = false,
 		dependencies = {
 			"nvim-neorg/neorg-telescope",
 			"benlubas/neorg-interim-ls",
