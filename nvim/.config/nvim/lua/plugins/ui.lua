@@ -164,6 +164,8 @@ return {
 		version = false,
 		init = function()
 			require("mini.icons").setup()
+			-- serve nvim-web-devicons API from mini.icons for other plugins
+			require("mini.icons").mock_nvim_web_devicons()
 		end,
 	},
 
@@ -187,13 +189,11 @@ return {
 		-- Optional dependencies
 		dependencies = {
 			"nvim-treesitter/nvim-treesitter",
-			"nvim-tree/nvim-web-devicons",
 		},
 	},
 
 	{
 		"folke/trouble.nvim",
-		dependencies = { "nvim-tree/nvim-web-devicons" },
 		opts = {
 			use_diagnostic_signs = true, -- enabling this will use the signs defined in your lsp client
 		},
