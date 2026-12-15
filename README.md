@@ -155,20 +155,46 @@ NVIM_APPNAME=harrydt/dotfiles/nvim/.config/nvim nvim
 Config for [pi](https://pi.dev) (pi-coding-agent). Stow with `stow pi`; the
 target is the home directory, so files land in `~/.pi/agent/`.
 
+## Files
+
 - `keybindings.json`: stowed. Ctrl-n/Ctrl-p match the tmux convention: they
   move up/down in menus (slash-command autocomplete, pickers) and page
   through prompt history in the editor. Arrow keys still work.
 - `settings.json`: template only. The live file is machine-local because it
   carries `defaultProvider`/`defaultModel` that depend on the provider in
-  that machine's `models.json`. The template pins `theme: nord`, which comes
-  from the `pi-community-themes` package listed under `packages`, so keep that
-  entry if you copy the theme setting across.
+  that machine's `models.json`. Everything else in the template is meant to
+  be copied across by hand.
 - `models.json`, `auth.json`: never committed. `models.json` holds provider
   endpoints and token commands, `auth.json` holds OAuth state.
+- `themes/`: never committed. Local themes live in
+  `~/.pi/agent/themes/<name>.json`. Name the file after the theme's `name`
+  field so pi hot-reloads it when the theme is active.
 
-First run on a new machine:
+## Settings
+
+The template pins these settings:
+
+- `theme: nord`, from the `pi-community-themes` package. Switch with
+  `/settings`, or try one for a single run with `pi --use-theme <name>`.
+- `skills`: points at the `ksai` kreview skills, which must exist on the
+  machine at `~/kong/ksai/plugins/kreview/skills`.
+- `packages`: three sources, installed on startup if missing.
+  - `npm:@plannotator/pi-extension`, the browser review UI.
+  - `git:github.com/earendil-works/pi-subagent`, subagent support.
+  - `git:https://github.com/hasit/pi-community-themes`, the theme
+    collection (`nord`, `catppuccin-*`, `gruvbox-*`, `atom-one-*`, `dracula`,
+    `solarized-*`, `macbook-neo-*`, `material-palenight`).
+
+Check what is installed with `pi list`, and reconcile package checkouts after
+pulling this repo with `pi update --extensions`. Run `/reload` inside pi
+after changing a theme or package by hand.
+
+## First run on a new machine
 
 ```sh
 pi            # starts auth flow, creates ~/.pi/agent
 stow pi       # link keybindings.json; use --adopt if the file already exists
 ```
+
+Then copy the keys you want from `settings.json` into the live file, keeping
+that machine's own `defaultProvider` and `defaultModel`.
