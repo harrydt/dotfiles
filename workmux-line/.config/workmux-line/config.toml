@@ -1,6 +1,11 @@
 # workmux-line: https://github.com/harrydt/workmux-line
 # Catppuccin Mocha, matching kitty and nvim.
 
+# Session name only: in session mode the session is the worktree handle, which
+# is the slugified branch, so showing both repeats the same word.
+[sections]
+left = ["session"]
+
 [colors]
 bar_bg = "#1e1e2e"   # base
 bar_fg = "#cdd6f4"   # text

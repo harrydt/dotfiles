@@ -1,16 +1,13 @@
 # tmux + workmux cheatsheet
 
-kitty → tmux → nvim / Claude Code, with one tmux **session per git worktree** (workmux session mode).
+kitty → tmux → nvim / Pi, with one tmux **session per git worktree** (workmux session mode).
 
 ## Setup on a new machine
 
 ```sh
 brew install tmux raine/workmux/workmux   # or: cargo install workmux
-cd ~/dotfiles && stow tmux workmux nvim
-workmux setup                              # installs the Claude Code status hooks
-# manual alternative:
-#   claude plugin marketplace add raine/workmux
-#   claude plugin install workmux-status
+cd ~/dotfiles && stow tmux workmux workmux-line nvim
+workmux setup                              # installs the Pi status hooks
 tmux new -A -s main                        # home session; workmux returns here
 git clone --depth 1 https://github.com/tmux-plugins/tpm ~/.tmux/plugins/tpm
 tmux new -A -s main                        # then press prefix I once to install plugins

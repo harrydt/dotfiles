@@ -1,5 +1,5 @@
 nerdfont: true
-agent: claude
+agent: pi
 mode: session
 # Return here when a worktree session closes (start it with `tmux new -A -s main`)
 default_session: main
