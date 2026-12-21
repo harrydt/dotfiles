@@ -2,12 +2,10 @@
   "$schema": "https://pi.dev/schemas/settings.schema.json",
   "theme": "nord",
   "lastChangelogVersion": "1.10.0",
-  "skills": [
-    "~/kong/ksai/plugins/kreview/skills"
-  ],
   "packages": [
     "npm:@plannotator/pi-extension",
     "git:github.com/earendil-works/pi-subagent",
-    "git:https://github.com/hasit/pi-community-themes"
+    "git:https://github.com/hasit/pi-community-themes",
+    "git:github.com/dbachelder/pi-btw"
   ]
 }

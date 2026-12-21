@@ -152,8 +152,9 @@ NVIM_APPNAME=harrydt/dotfiles/nvim/.config/nvim nvim
 
 # dotfiles/pi/.pi/agent
 
-Config for [pi](https://pi.dev) (pi-coding-agent). Stow with `stow pi`; the
-target is the home directory, so files land in `~/.pi/agent/`.
+Config for [pi](https://pi.dev) (pi-coding-agent). Use the Stow command
+below to link keybindings into `~/.pi/agent/` without linking the settings
+template.
 
 ## Files
 
@@ -176,14 +177,13 @@ The template pins these settings:
 
 - `theme: nord`, from the `pi-community-themes` package. Switch with
   `/settings`, or try one for a single run with `pi --use-theme <name>`.
-- `skills`: points at the `ksai` kreview skills, which must exist on the
-  machine at `~/kong/ksai/plugins/kreview/skills`.
-- `packages`: three sources, installed on startup if missing.
+- `packages`: installed on startup if missing.
   - `npm:@plannotator/pi-extension`, the browser review UI.
   - `git:github.com/earendil-works/pi-subagent`, subagent support.
   - `git:https://github.com/hasit/pi-community-themes`, the theme
     collection (`nord`, `catppuccin-*`, `gruvbox-*`, `atom-one-*`, `dracula`,
     `solarized-*`, `macbook-neo-*`, `material-palenight`).
+  - `git:github.com/dbachelder/pi-btw`, side questions via `/btw`.
 
 Check what is installed with `pi list`, and reconcile package checkouts after
 pulling this repo with `pi update --extensions`. Run `/reload` inside pi
@@ -193,8 +193,10 @@ after changing a theme or package by hand.
 
 ```sh
 pi            # starts auth flow, creates ~/.pi/agent
-stow pi       # link keybindings.json; use --adopt if the file already exists
+stow --no-folding --ignore='settings\.json' -t "$HOME" pi  # link keybindings only
 ```
 
-Then copy the keys you want from `settings.json` into the live file, keeping
-that machine's own `defaultProvider` and `defaultModel`.
+Then copy the keys you want from the template into the live `settings.json`,
+keeping that machine's own `defaultProvider` and `defaultModel`. If a local
+`keybindings.json` already exists, back it up before stowing to keep the repo's
+version.
