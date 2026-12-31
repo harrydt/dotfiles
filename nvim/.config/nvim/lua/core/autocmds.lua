@@ -10,6 +10,27 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	end,
 })
 
+-- Fold options are window-local, including when reopening an existing buffer.
+vim.api.nvim_create_autocmd("BufWinEnter", {
+	group = augroup("folds"),
+	callback = function(ev)
+		local bo = vim.bo[ev.buf]
+		if ev.buf ~= vim.api.nvim_get_current_buf() or bo.buftype ~= "" or not bo.buflisted then
+			return
+		end
+		if vim.wo.diff or bo.filetype == "bigfile" or vim.api.nvim_buf_get_name(ev.buf) == "" then
+			return
+		end
+		local parser = vim.treesitter.get_parser(ev.buf)
+		if parser and vim.treesitter.query.get(parser:lang(), "folds") then
+			vim.opt_local.foldexpr = "v:lua.vim.treesitter.foldexpr()"
+			vim.opt_local.foldmethod = "expr"
+		else
+			vim.opt_local.foldmethod = "indent"
+		end
+	end,
+})
+
 -- go to last loc when opening a buffer
 vim.api.nvim_create_autocmd("BufReadPost", {
 	group = augroup("last_loc"),

@@ -13,8 +13,6 @@ map("<F3>", "<cmd>AerialToggle!<CR>", "Toggle outline")
 map("Q", "<Nop>", "Disable Q")
 map("s", "<cmd>HopChar2AC<CR>", "Hop forward")
 map("S", "<cmd>HopChar2BC<CR>", "Hop backward")
-map("zR", function() require("ufo").openAllFolds() end, "Open all folds")
-map("zM", function() require("ufo").closeAllFolds() end, "Close all folds")
 map("-", "<cmd>Oil<CR>", "Open parent directory")
 
 -- Start a new undo chunk after punctuation.

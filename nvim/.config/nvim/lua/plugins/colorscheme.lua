@@ -85,7 +85,6 @@ function M.config()
 			diffview = true,
 			mason = true,
 			noice = true,
-			ufo = true,
 		},
 		color_overrides = {},
 		highlight_overrides = {},
