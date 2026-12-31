@@ -4,7 +4,6 @@ local M = {
 		{
 			"nvim-lua/plenary.nvim",
 			{ "nvim-telescope/telescope-fzf-native.nvim", build = "make", lazy = true },
-			"nvim-telescope/telescope-file-browser.nvim",
 			"aaronhallaert/advanced-git-search.nvim",
 		},
 	},
@@ -52,7 +51,6 @@ function M.config()
 		},
 
 		telescope.load_extension("fzf"),
-		telescope.load_extension("file_browser"),
 		telescope.load_extension("persisted"),
 		telescope.load_extension("advanced_git_search"),
 	})

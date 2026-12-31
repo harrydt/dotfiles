@@ -109,7 +109,7 @@ map("<leader>pc", "<cmd>Lazy clean<CR>", "Clean plugins")
 
 -- Find and search
 map("<leader><space>", "<cmd>Telescope find_files<CR>", "Find file")
-map("<leader>.", "<cmd>Telescope file_browser<CR>", "Browse files")
+map("<leader>.", "<cmd>Oil .<CR>", "Browse working directory")
 map("<leader>,", "<cmd>Telescope buffers show_all_buffers=true<CR>", "Find buffer")
 map("<leader>/", "<cmd>Telescope live_grep<CR>", "Grep")
 map("<leader>:", "<cmd>Telescope command_history<CR>", "Command history")
