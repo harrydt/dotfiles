@@ -13,10 +13,6 @@ local M = {
 			"nvim-treesitter/nvim-treesitter",
 			"nvim-telescope/telescope.nvim", -- Optional
 			{
-				"stevearc/dressing.nvim", -- Optional: Improves the default Neovim UI
-				opts = {},
-			},
-			{
 				"zbirenbaum/copilot.lua",
 				dependencies = {
 					"copilotlsp-nvim/copilot-lsp",

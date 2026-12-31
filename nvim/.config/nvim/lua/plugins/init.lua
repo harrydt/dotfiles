@@ -80,10 +80,27 @@ return {
 	},
 	{
 		"folke/snacks.nvim",
+		priority = 1000,
+		lazy = false,
 		---@type snacks.Config
 		opts = {
 			bigfile = {},
+			input = {},
+			picker = { ui_select = true },
+			indent = {},
+			scope = {},
 		},
+		init = function()
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = {
+					"help", "alpha", "dashboard", "neo-tree", "Trouble", "trouble", "lazy", "mason", "notify", "lazyterm",
+				},
+				callback = function(ev)
+					vim.b[ev.buf].snacks_indent = false
+					vim.b[ev.buf].snacks_scope = false
+				end,
+			})
+		end,
 	},
 	{
 		"harrydt/httpie.nvim",

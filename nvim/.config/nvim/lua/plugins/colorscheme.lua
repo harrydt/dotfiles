@@ -58,10 +58,7 @@ function M.config()
 			neotree = true,
 			dap = true,
 			which_key = true,
-			indent_blankline = {
-				enabled = true,
-				colored_indent_levels = false,
-			},
+			snacks = { enabled = true },
 			dashboard = false,
 			neogit = true,
 			vim_sneak = false,
