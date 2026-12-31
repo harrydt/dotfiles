@@ -3,7 +3,6 @@ return {
 		"tpope/vim-fugitive",
 		dependencies = {
 			"tpope/vim-rhubarb",
-			"tpope/vim-unimpaired", -- some useful ]* and [* keymappings
 		},
 	},
 	{
