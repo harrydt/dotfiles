@@ -13,6 +13,9 @@ local M = {
 
 function M.config()
 	local telescope = require("telescope")
+	local actions = require("telescope.actions")
+	-- Send marked entries, or all results when nothing is selected.
+	local quickfix = actions.smart_send_to_qflist + actions.open_qflist
 	telescope.setup({
 		extensions = {
 			fzf = {
@@ -25,6 +28,10 @@ function M.config()
 			advanced_git_search = {},
 		},
 		defaults = {
+			mappings = {
+				i = { ["<C-q>"] = quickfix },
+				n = { ["<C-q>"] = quickfix },
+			},
 			vimgrep_arguments = {
 				"rg",
 				"--hidden",

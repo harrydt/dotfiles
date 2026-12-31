@@ -81,6 +81,13 @@ map("<leader>bb", "<cmd>e #<CR>", "Switch to other buffer")
 map("<leader>bd", "<cmd>enew<bar>bd #<CR>", "Delete current buffer")
 map("<leader>cdd", "<cmd>Trouble diagnostics toggle filter.buf=0<CR>", "Document diagnostics")
 map("<leader>cdw", "<cmd>Trouble diagnostics toggle<CR>", "Workspace diagnostics")
+map("<leader>cdt", function()
+	local expanded = vim.diagnostic.config().virtual_lines
+	vim.diagnostic.config({
+		virtual_lines = not expanded,
+		virtual_text = expanded and { source = "if_many" } or false,
+	})
+end, "Toggle diagnostic lines")
 
 -- Plugins
 map("<leader>ps", "<cmd>Lazy sync<CR>", "Sync plugins")
@@ -105,6 +112,7 @@ map("<leader>sg", "<cmd>Telescope grep_string<CR>", "Grep word under cursor")
 map("<leader>sh", "<cmd>Telescope command_history<CR>", "Command history")
 map("<leader>ss", "<cmd>Telescope lsp_document_symbols<CR>", "Document symbols")
 map("<leader>sm", "<cmd>Telescope marks<CR>", "Jump to mark")
+map("<leader>sq", "<cmd>Telescope quickfix<CR>", "Search quickfix list")
 
 -- Tests
 map("<leader>tt", function() require("neotest").run.run() end, "Run nearest test")
@@ -112,6 +120,21 @@ map("<leader>tf", function() require("neotest").run.run(vim.fn.expand("%")) end,
 map("<leader>to", function() require("neotest").output.open({ enter = true }) end, "Test output")
 map("<leader>tO", function() require("neotest").output_panel.toggle() end, "Toggle test output panel")
 map("<leader>ts", function() require("neotest").summary.toggle() end, "Test summary")
+map("<leader>tl", function() require("neotest").run.run_last() end, "Rerun last test")
+map("<leader>tS", function() require("neotest").run.stop() end, "Stop test")
+
+-- Keep native tag navigation outside the configured Neotest languages.
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = { "go", "rust" },
+	callback = function(ev)
+		vim.keymap.set("n", "]t", function()
+			require("neotest").jump.next({ status = "failed" })
+		end, { buffer = ev.buf, desc = "Next failed test" })
+		vim.keymap.set("n", "[t", function()
+			require("neotest").jump.prev({ status = "failed" })
+		end, { buffer = ev.buf, desc = "Previous failed test" })
+	end,
+})
 
 -- Windows
 map("<C-Up>", "<cmd>resize +2<CR>", "Increase height")

@@ -11,6 +11,7 @@ return {
 			lua = { "stylua" },
 			go = { "gofumpt", "goimports" },
 			rust = { "rustfmt" },
+			sh = { "shfmt" },
 		},
 		-- Set default options
 		default_format_opts = {
