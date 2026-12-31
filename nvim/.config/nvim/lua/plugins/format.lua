@@ -9,8 +9,8 @@ return {
 		-- Define your formatters
 		formatters_by_ft = {
 			lua = { "stylua" },
-			go = { "gofumpt", "goimports", lsp_format = "fallback" },
-			rust = { "rustfmt", lsp_format = "fallback" },
+			go = { "gofumpt", "goimports" },
+			rust = { "rustfmt" },
 		},
 		-- Set default options
 		default_format_opts = {

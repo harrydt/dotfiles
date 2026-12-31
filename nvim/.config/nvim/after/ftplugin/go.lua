@@ -1,28 +1,28 @@
-local utils = require("core.utils")
-local opts = { silent = true, buffer = true }
+local function map(key, command, desc)
+	vim.keymap.set("n", "<localleader>" .. key, "<cmd>" .. command .. "<CR>", { buffer = true, silent = true, desc = desc })
+end
 
--- test
-utils.map("n", "<localleader>tf", "<cmd>GoTestFunc<CR>", opts)
-utils.map("n", "<localleader>ts", "<cmd>GoTestFunc -s<CR>", opts)
-utils.map("n", "<localleader>tF", "<cmd>GoTestFile<CR>", opts)
-utils.map("n", "<localleader>tp", "<cmd>GoTestPkg<CR>", opts)
-utils.map("n", "<localleader>taf", "<cmd>GoAddTest [-parallel]<CR>", opts)
-utils.map("n", "<localleader>tae", "<cmd>GoAddExpTest [-parallel]<CR>", opts)
-utils.map("n", "<localleader>taa", "<cmd>GoAddAllTest [-parallel]<CR>", opts)
+require("which-key").add({
+	{ "<localleader>t", group = "test", buffer = true },
+	{ "<localleader>ta", group = "add", buffer = true },
+	{ "<localleader>T", group = "tags", buffer = true },
+	{ "<localleader>b", group = "binaries", buffer = true },
+	{ "<localleader>f", group = "fill", buffer = true },
+})
 
--- tags
-utils.map("n", "<localleader>Ta", "<cmd>GoAddTag<CR>", opts)
-utils.map("n", "<localleader>Tr", "<cmd>GoRemoveTag<CR>", opts)
-
--- Comment
-utils.map("n", "<localleader>c", "<cmd>GoCmt<CR>", opts)
-
--- binaries
-utils.map("n", "<localleader>bi", "<cmd>GoInstallBinaries<CR>", opts)
-utils.map("n", "<localleader>bu", "<cmd>GoUpdateBinaries<CR>", opts)
-
--- Fill
-utils.map("n", "<localleader>fs", "<cmd>GoFillStruct<CR>", opts)
-utils.map("n", "<localleader>fS", "<cmd>GoFillSwitch<CR>", opts)
-utils.map("n", "<localleader>fe", "<cmd>GoIfErr<CR>", opts)
-utils.map("n", "<localleader>fp", "<cmd>GoFixPlurals<CR>", opts)
+map("tf", "GoTestFunc", "Test function")
+map("ts", "GoTestFunc -s", "Select test function")
+map("tF", "GoTestFile", "Test file")
+map("tp", "GoTestPkg", "Test package")
+map("taf", "GoAddTest [-parallel]", "Add function test")
+map("tae", "GoAddExpTest [-parallel]", "Add exported function tests")
+map("taa", "GoAddAllTest [-parallel]", "Add all tests")
+map("Ta", "GoAddTag", "Add tag")
+map("Tr", "GoRemoveTag", "Remove tag")
+map("c", "GoCmt", "Add comment")
+map("bi", "GoInstallBinaries", "Install binaries")
+map("bu", "GoUpdateBinaries", "Update binaries")
+map("fs", "GoFillStruct", "Fill struct")
+map("fS", "GoFillSwitch", "Fill switch")
+map("fe", "GoIfErr", "Add if err")
+map("fp", "GoFixPlurals", "Fix plurals")

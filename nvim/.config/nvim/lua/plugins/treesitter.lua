@@ -39,9 +39,7 @@ return {
 				"yaml",
 			}
 
-			for _, parser in ipairs(parsers) do
-				ts.install(parser)
-			end
+			ts.install(parsers)
 
 			local patterns = {}
 			for _, parser in ipairs(parsers) do

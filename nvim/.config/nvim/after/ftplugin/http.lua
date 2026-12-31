@@ -1,8 +1,9 @@
-local utils = require("core.utils")
-local opts = { silent = true, buffer = true }
+local function map(mode, key, command, desc)
+	vim.keymap.set(mode, "<localleader>" .. key, "<cmd>" .. command .. "<CR>", { buffer = true, silent = true, desc = desc })
+end
 
-utils.map("n", "<localleader>r", "<cmd>HttpieRun<CR>", opts)
-utils.map("n", "<localleader>n", "<cmd>HttpieNew<CR>", opts)
-utils.map("n", "<localleader>s", "<cmd>HttpieSave<CR>", opts)
-utils.map("v", "<localleader>i", "<cmd>HttpieImport<CR>", opts)
-utils.map("n", "<localleader>e", "<cmd>HttpieExport<CR>", opts)
+map("n", "r", "HttpieRun", "Run request")
+map("n", "n", "HttpieNew", "New collection")
+map("n", "s", "HttpieSave", "Save to collection")
+map("v", "i", "HttpieImport", "Import HTTPie command")
+map("n", "e", "HttpieExport", "Export HTTPie command")

@@ -1,14 +1,21 @@
-local utils = require("core.utils")
-local opts = { silent = true, buffer = true }
+local function map(key, command, desc)
+	vim.keymap.set("n", key, "<cmd>" .. command .. "<CR>", { buffer = true, silent = true, desc = desc })
+end
 
-utils.map("n", "<localleader><localleader>", "<cmd>Telescope neorg find_norg_files<CR>", opts)
-utils.map("n", "<localleader>/", '<cmd>Telescope live_grep search_dirs={"~/Dropbox/neorg"}<CR>', opts)
-utils.map("n", "<localleader>i", "<cmd>Neorg index<CR>", opts)
-utils.map("n", "<F3>", "<cmd>Neorg toc<CR>", opts)
-utils.map("n", "<localleader>ff", "<cmd>Telescope neorg find_norg_files<CR>", opts)
-utils.map("n", "<localleader>fl", "<cmd>Telescope neorg find_linkable<CR>", opts)
-utils.map("n", "<localleader>fh", "<cmd>Telescope neorg search_headings<CR>", opts)
-utils.map("n", "<localleader>ll", "<cmd>Telescope neorg insert_link<CR>", opts)
-utils.map("n", "<localleader>lf", "<cmd>Telescope neorg insert_file_link<CR>", opts)
-utils.map("n", "<localleader>jt", "<cmd>Neorg journal today<CR>", opts)
-utils.map("n", "<localleader>jo", "<cmd>Neorg journal<CR>", opts)
+require("which-key").add({
+	{ "<localleader>f", group = "find", buffer = true },
+	{ "<localleader>l", group = "link", buffer = true },
+	{ "<localleader>j", group = "journal", buffer = true },
+})
+
+map("<localleader><localleader>", "Telescope neorg find_norg_files", "Find file")
+map("<localleader>/", 'Telescope live_grep search_dirs={"~/Dropbox/neorg"}', "Grep")
+map("<localleader>i", "Neorg index", "Index")
+map("<F3>", "Neorg toc", "Table of contents")
+map("<localleader>ff", "Telescope neorg find_norg_files", "Norg files")
+map("<localleader>fl", "Telescope neorg find_linkable", "Linkables")
+map("<localleader>fh", "Telescope neorg search_headings", "Headings")
+map("<localleader>ll", "Telescope neorg insert_link", "Insert link")
+map("<localleader>lf", "Telescope neorg insert_file_link", "Insert file link")
+map("<localleader>jt", "Neorg journal today", "Today")
+map("<localleader>jo", "Neorg journal", "Other")
