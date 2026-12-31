@@ -33,9 +33,15 @@ function M.on_attach(on_attach)
 	})
 end
 
-function M.get_default_branch_name()
-	local res = vim.system({ "git", "rev-parse", "--verify", "main" }):wait()
-	return res.code == 0 and "main" or "master"
+function M.default_branch_ref()
+	-- Git resolves origin/HEAD to the remote's default branch without fetching.
+	for _, ref in ipairs({ "origin/HEAD", "origin/main", "origin/master", "main", "master" }) do
+		local result = vim.system({ "git", "rev-parse", "--verify", "--quiet", ref .. "^{commit}" }):wait()
+		if result.code == 0 then
+			return ref
+		end
+	end
+	vim.notify("No default branch found. Check git remote set-head origin -a", vim.log.levels.WARN)
 end
 
 return M

@@ -6,7 +6,34 @@ return {
 			"tpope/vim-unimpaired", -- some useful ]* and [* keymappings
 		},
 	},
-	{ "lewis6991/gitsigns.nvim", config = true },
+	{
+		"lewis6991/gitsigns.nvim",
+		opts = {
+			on_attach = function(buf)
+				local gs = require("gitsigns")
+				local function map(lhs, rhs, desc, mode)
+					vim.keymap.set(mode or "n", lhs, rhs, { buffer = buf, silent = true, desc = desc })
+				end
+
+				map("]h", function() gs.nav_hunk("next") end, "Next hunk")
+				map("[h", function() gs.nav_hunk("prev") end, "Previous hunk")
+				map("<leader>ghs", gs.stage_hunk, "Stage hunk")
+				map("<leader>ghr", gs.reset_hunk, "Reset hunk")
+				map("<leader>ghs", function()
+					gs.stage_hunk({ vim.fn.line("."), vim.fn.line("v") })
+				end, "Stage selection", "x")
+				map("<leader>ghr", function()
+					gs.reset_hunk({ vim.fn.line("."), vim.fn.line("v") })
+				end, "Reset selection", "x")
+				map("<leader>ghp", gs.preview_hunk_inline, "Preview hunk inline")
+				map("<leader>ghb", gs.blame_line, "Blame line")
+				map("<leader>ghS", gs.stage_buffer, "Stage buffer")
+				map("<leader>ghR", gs.reset_buffer, "Reset buffer")
+				map("<leader>ghd", gs.diffthis, "Diff buffer")
+				map("ih", gs.select_hunk, "Hunk", { "o", "x" })
+			end,
+		},
+	},
 	{ "NvChad/nvim-colorizer.lua", config = true },
 	{ "windwp/nvim-autopairs", config = true }, -- See `config` under https://github.com/folke/lazy.nvim#-plugin-spec
 	{ "kevinhwang91/nvim-bqf" },

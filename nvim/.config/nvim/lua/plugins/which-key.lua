@@ -10,6 +10,7 @@ return {
 			{ "<leader>f", group = "find" },
 			{ "<leader>g", group = "git" },
 			{ "<leader>gd", group = "diffview" },
+			{ "<leader>gh", group = "hunks", mode = { "n", "x" } },
 			{ "<leader>h", group = "httpie" },
 			{ "<leader>l", group = "llm" },
 			{ "<leader>o", group = "org" },
