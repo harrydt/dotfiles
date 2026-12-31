@@ -1,5 +1,10 @@
 local M = {}
 
+-- Map an Ex command in the current buffer only.
+function M.buf_cmd(lhs, command, desc, mode)
+	vim.keymap.set(mode or "n", lhs, "<cmd>" .. command .. "<CR>", { buffer = true, silent = true, desc = desc })
+end
+
 -- Prefer the deepest matching LSP workspace, then project markers, then cwd.
 function M.get_root()
 	local path = vim.uv.fs_realpath(vim.api.nvim_buf_get_name(0))

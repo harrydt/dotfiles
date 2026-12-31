@@ -1,9 +1,7 @@
-local function map(mode, key, command, desc)
-	vim.keymap.set(mode, "<localleader>" .. key, "<cmd>" .. command .. "<CR>", { buffer = true, silent = true, desc = desc })
-end
+local map = require("core.utils").buf_cmd
 
-map("n", "r", "HttpieRun", "Run request")
-map("n", "n", "HttpieNew", "New collection")
-map("n", "s", "HttpieSave", "Save to collection")
-map("v", "i", "HttpieImport", "Import HTTPie command")
-map("n", "e", "HttpieExport", "Export HTTPie command")
+map("<localleader>r", "HttpieRun", "Run request")
+map("<localleader>n", "HttpieNew", "New collection")
+map("<localleader>s", "HttpieSave", "Save to collection")
+map("<localleader>i", "HttpieImport", "Import HTTPie command", "v")
+map("<localleader>e", "HttpieExport", "Export HTTPie command")

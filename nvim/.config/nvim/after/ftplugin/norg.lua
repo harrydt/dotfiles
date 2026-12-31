@@ -1,6 +1,4 @@
-local function map(key, command, desc)
-	vim.keymap.set("n", key, "<cmd>" .. command .. "<CR>", { buffer = true, silent = true, desc = desc })
-end
+local map = require("core.utils").buf_cmd
 
 require("which-key").add({
 	{ "<localleader>f", group = "find", buffer = true },
