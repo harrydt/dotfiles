@@ -10,21 +10,38 @@ local function file_ref()
 	return vim.fs.relpath(root, path) or path
 end
 
-local function copy(text, label)
-	vim.fn.setreg("+", text, "c")
-	vim.notify("Copied " .. label)
+function M.copy(build)
+	return function()
+		local text, label = build()
+		if not text then return end
+		vim.fn.setreg("+", text, "c")
+		vim.notify("Copied " .. label)
+	end
+end
+
+function M.send(build)
+	return function()
+		local text, label = build()
+		if not text then return end
+		local ok, err = require("core.pi").paste(text)
+		if not ok then
+			vim.notify(err, vim.log.levels.WARN)
+			return
+		end
+		vim.notify("Pasted " .. label .. " into Pi (not submitted)")
+	end
 end
 
 function M.file()
 	local path = file_ref()
-	if path then copy(path, path) end
+	return path, path
 end
 
 function M.line()
 	local path = file_ref()
 	if not path then return end
 	local ref = path .. ":" .. vim.fn.line(".")
-	copy(ref, ref)
+	return ref, ref
 end
 
 function M.selection()
@@ -34,8 +51,8 @@ function M.selection()
 	local lines = vim.fn.getregion(anchor, cursor, { type = vim.fn.mode() })
 	local first = math.min(anchor[2], cursor[2])
 	local ref = ("%s:%d-%d"):format(path, first, first + #lines - 1)
-	copy(ref .. "\n" .. table.concat(lines, "\n"), ref)
 	vim.cmd.normal({ "\27", bang = true })
+	return ref .. "\n" .. table.concat(lines, "\n"), ref
 end
 
 function M.diagnostics()
@@ -57,7 +74,7 @@ function M.diagnostics()
 			path, d.lnum + 1, d.col + 1, vim.diagnostic.severity[d.severity], source, d.message
 		)
 	end
-	copy(table.concat(lines, "\n"), #lines .. " diagnostics for " .. path)
+	return table.concat(lines, "\n"), #lines .. " diagnostics for " .. path
 end
 
 function M.review()

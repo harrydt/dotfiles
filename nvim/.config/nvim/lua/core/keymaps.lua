@@ -76,10 +76,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 -- Agent context
 local context = require("core.context")
-map("<leader>lf", context.file, "Copy file path")
-map("<leader>ll", context.line, "Copy file and line")
-vim.keymap.set("x", "<leader>ls", context.selection, { desc = "Copy selection with file reference" })
-map("<leader>ld", context.diagnostics, "Copy buffer diagnostics")
+map("<leader>lf", context.copy(context.file), "Copy file path")
+map("<leader>ll", context.copy(context.line), "Copy file and line")
+map("<leader>ld", context.copy(context.diagnostics), "Copy buffer diagnostics")
+vim.keymap.set("x", "<leader>ls", context.copy(context.selection), { desc = "Copy selection with file reference" })
+map("<leader>lF", context.send(context.file), "Paste file path into Pi")
+map("<leader>lL", context.send(context.line), "Paste file and line into Pi")
+map("<leader>lD", context.send(context.diagnostics), "Paste buffer diagnostics into Pi")
+vim.keymap.set("x", "<leader>lS", context.send(context.selection), { desc = "Paste selection into Pi" })
 map("<leader>lr", context.review, "Review worktree changes")
 
 -- Buffers and diagnostics
