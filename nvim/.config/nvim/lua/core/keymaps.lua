@@ -74,6 +74,14 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
+-- Agent context
+local context = require("core.context")
+map("<leader>lf", context.file, "Copy file path")
+map("<leader>ll", context.line, "Copy file and line")
+vim.keymap.set("x", "<leader>ls", context.selection, { desc = "Copy selection with file reference" })
+map("<leader>ld", context.diagnostics, "Copy buffer diagnostics")
+map("<leader>lr", context.review, "Review worktree changes")
+
 -- Buffers and diagnostics
 map("<leader>`", "<cmd>e #<CR>", "Switch buffer")
 map("<leader>bc", "<cmd>bufdo bwipeout<CR>", "Close all buffers")
