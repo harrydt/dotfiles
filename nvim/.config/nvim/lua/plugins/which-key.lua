@@ -74,10 +74,6 @@ function M.config()
 
 		-- LLM
 		{ "<leader>l", group = "llm" },
-		{ "<leader>la", desc = "Actions" },
-		{ "<leader>li", desc = "Inline" },
-		{ "<leader>lt", desc = "Toggle" },
-		{ "<leader>lA", desc = "Agent" },
 
 		-- Plugins
 		{ "<leader>p", group = "plugins" },

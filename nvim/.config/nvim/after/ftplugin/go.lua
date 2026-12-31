@@ -1,5 +1,5 @@
 local utils = require("core.utils")
-local opts = { silent = true }
+local opts = { silent = true, buffer = true }
 
 -- test
 utils.map("n", "<localleader>tf", "<cmd>GoTestFunc<CR>", opts)

@@ -252,10 +252,3 @@ if vim.opt.diff:get() then
 	vim.api.nvim_set_keymap("n", "<localleader>2", ":diffget BASE<CR>", { noremap = true, silent = true })
 	vim.api.nvim_set_keymap("n", "<localleader>3", ":diffget REMOTE<CR>", { noremap = true, silent = true })
 end
-
--- llm
-utils.map("n", "<leader>la", "<cmd>CodeCompanionActions<CR>", opts)
-utils.map("v", "<leader>la", "<cmd>CodeCompanionActions<CR>", opts)
-utils.map("n", "<leader>lt", "<cmd>CodeCompanionChat Toggle<CR>", opts)
-utils.map("n", "<leader>li", ":CodeCompanion<CR>", opts)
-utils.map("v", "<leader>lA", "<cmd>CodeCompanionAdd<CR>", opts)

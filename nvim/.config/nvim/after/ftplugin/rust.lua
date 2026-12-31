@@ -1,5 +1,5 @@
 local utils = require("core.utils")
-local opts = { silent = true }
+local opts = { silent = true, buffer = true }
 
 utils.map("n", "<localleader>r", "<cmd>RustLsp runnables<CR>", opts)
 utils.map("n", "<localleader>p", "<cmd>RustLsp parentModule<CR>", opts)

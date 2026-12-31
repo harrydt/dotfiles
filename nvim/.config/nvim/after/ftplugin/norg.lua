@@ -1,5 +1,5 @@
 local utils = require("core.utils")
-local opts = { silent = true }
+local opts = { silent = true, buffer = true }
 
 utils.map("n", "<localleader><localleader>", "<cmd>Telescope neorg find_norg_files<CR>", opts)
 utils.map("n", "<localleader>/", '<cmd>Telescope live_grep search_dirs={"~/Dropbox/neorg"}<CR>', opts)
