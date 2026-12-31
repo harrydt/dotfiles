@@ -7,9 +7,6 @@ vim.g.maplocalleader = ","
 -- stylua: ignore start
 utils.map('n', '<ESC>', ':noh<CR>', opts)
 
--- Make Y behave
-utils.map('n', 'Y', 'y$', opts)
-
 -- Insert-mode undo break points: punctuation starts a new undo chunk
 utils.map('i', ',', ',<C-G>u', opts)
 utils.map('i', '.', '.<C-G>u', opts)
@@ -19,17 +16,9 @@ utils.map('i', '?', '?<C-G>u', opts)
 -- Map WhichKey popup menu
 -- utils.map('n', '<Space>', ':WhichKey <leader><CR>', opts)
 
--- cycle buffers
-utils.map('n', ']b', ':bnext<CR>', opts)
-utils.map('n', '[b', ':bprevious<CR>', opts)
-
 --- F<n> keybindings
 utils.map('n', '<F2>', ':Neotree reveal toggle<CR>', opts)
 utils.map('n', '<F3>', ':AerialToggle!<CR>', opts)
-
--- quickfix movements
-utils.map('n', '[q', ':cprev<CR>', opts) -- Go to the previous item on the quickfix list
-utils.map('n', ']q', ':cnext<CR>', opts) -- Go to the next item on the quickfix list
 
 -- windows movement keys: <C-hjkl> come from vim-tmux-navigator (plugins/init.lua)
 
@@ -87,11 +76,11 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 		-- Keymaps
 		keymap("n", "<leader>cdl", vim.diagnostic.open_float, opt("Line Diagnostics"))
-		keymap("n", "<leader>cli", "<cmd>LspInfo<cr>", opt("Lsp Info"))
+		keymap("n", "<leader>cli", "<cmd>checkhealth vim.lsp<cr>", opt("LSP health"))
 		keymap("n", "gd", function()
 			require("telescope.builtin").lsp_definitions({ reuse_win = true })
 		end, opt("Goto Definition"))
-		keymap("n", "gr", "<cmd>Telescope lsp_references<cr>", opt("References"))
+		keymap("n", "grr", "<cmd>Telescope lsp_references<cr>", opt("References"))
 		keymap("n", "gD", vim.lsp.buf.declaration, opt("Goto Declaration"))
 		keymap("n", "gi", function()
 			require("telescope.builtin").lsp_implementations({ reuse_win = true })
@@ -103,7 +92,6 @@ vim.api.nvim_create_autocmd("LspAttach", {
 			vim.lsp.buf.hover({ border = "rounded" })
 		end, opt("Hover"))
 		keymap("n", "gK", vim.lsp.buf.signature_help, opt("Signature Help"))
-		keymap("i", "<c-k>", vim.lsp.buf.signature_help, opt("Signature Help"))
 		keymap("n", "]g", diagnostic_goto(true), opt("Next Diagnostic"))
 		keymap("n", "[g", diagnostic_goto(false), opt("Prev Diagnostic"))
 		keymap("n", "]e", diagnostic_goto(true, "ERROR"), opt("Next Error"))

@@ -21,7 +21,7 @@ opt.pumheight = 10 -- Maximum number of entries in a popup
 opt.scrolloff = 4 -- Lines of context
 opt.shiftround = true -- Round indent
 opt.shiftwidth = 2 -- Size of an indent
-opt.shortmess:append({ W = true, I = true, c = true })
+opt.shortmess:append({ W = true, I = true, c = true, C = true })
 opt.showmode = false -- Dont show mode since we have a statusline
 opt.sidescrolloff = 8 -- Columns of context
 opt.signcolumn = "yes" -- Always show the signcolumn, otherwise it would shift the text each time
@@ -47,10 +47,7 @@ opt.sessionoptions = "buffers,curdir,folds,globals,tabpages,winpos,winsize"
 
 opt.winbar = "%{%v:lua.require'nvim-navic'.get_location()%}%=%m %f"
 
-if vim.fn.has("nvim-0.9.0") == 1 then
-	opt.splitkeep = "screen"
-	opt.shortmess:append({ C = true })
-end
+opt.splitkeep = "screen"
 
 -- Fix markdown indentation settings
 vim.g.markdown_recommended_style = 0
